@@ -1,0 +1,2580 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#d92b4b" />
+  <title>ویترین | نیازمندی‌ها، خودرو، خدمات و کالا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #f9fafb;
+      --surface-hover: #f3f4f6;
+      --text: #18181b;
+      --text-muted: #646a73;
+      --border: #e4e7ec;
+      --brand: #d92b4b;
+      --brand-hover: #b81d3a;
+      --brand-soft: rgba(217, 43, 75, 0.1);
+      --accent-purple: #6d28d9;
+      --accent-purple-soft: rgba(109, 40, 217, 0.1);
+      --success: #0f9d58;
+      --success-soft: rgba(15, 157, 88, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.14);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --header-h: 66px;
+    }
+
+    body.dark {
+      --bg: #111318;
+      --surface: #191c24;
+      --surface-2: #20242e;
+      --surface-hover: #242936;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a2f3d;
+      --brand: #f43f5e;
+      --brand-hover: #e11d48;
+      --brand-soft: rgba(244, 63, 94, 0.16);
+      --accent-purple: #a78bfa;
+      --accent-purple-soft: rgba(167, 139, 250, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .ltr-isolate {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent-purple) 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(217, 43, 75, 0.24);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-search {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-search input {
+      width: 100%;
+      height: 40px;
+      padding: 0 38px 0 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .header-search input:focus {
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .search-ico {
+      position: absolute;
+      right: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    .search-clear:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-primary {
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-sm);
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(217, 43, 75, 0.24);
+      transition: background 0.18s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Status & Sync Strip */
+    .sync-strip {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .sync-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.8rem;
+    }
+
+    .sync-status-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warning);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot.live {
+      background: var(--success);
+      box-shadow: 0 0 0 3px var(--success-soft);
+    }
+
+    .dot.local {
+      background: var(--accent-purple);
+      box-shadow: 0 0 0 3px var(--accent-purple-soft);
+    }
+
+    .pill-tag {
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pill-tag.brand {
+      background: var(--brand-soft);
+      border-color: transparent;
+      color: var(--brand);
+    }
+
+    /* Main Layout */
+    .main-layout {
+      max-width: 1280px;
+      margin: 14px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Sidebar Categories */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: calc(var(--header-h) + 14px);
+    }
+
+    .sidebar-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-group {
+      margin-bottom: 4px;
+    }
+
+    .cat-main-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: right;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .cat-main-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .cat-main-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .cat-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subcat-list {
+      padding: 2px 24px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .subcat-btn {
+      width: 100%;
+      text-align: right;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .subcat-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .subcat-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    /* Toolbar & Filters */
+    .content-col {
+      min-width: 0;
+    }
+
+    .mobile-cat-bar {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .mobile-cat-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .select-control {
+      height: 35px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .select-control:focus {
+      border-color: var(--brand);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .view-toggle button {
+      height: 33px;
+      padding: 0 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+    }
+
+    .view-toggle button.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-panel.open {
+      display: grid;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .input-control, .textarea-control {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      padding: 9px 11px;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .input-control:focus, .textarea-control:focus {
+      background: var(--surface);
+      border-color: var(--brand);
+    }
+
+    .input-control:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .textarea-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* Ads Container */
+    .ads-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ads-list.view-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ad-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      gap: 12px;
+      padding: 11px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+      cursor: pointer;
+    }
+
+    .ad-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(217, 43, 75, 0.35);
+    }
+
+    .ads-list.view-grid .ad-card {
+      flex-direction: column;
+      padding: 0;
+      gap: 0;
+    }
+
+    .ad-thumb {
+      width: 124px;
+      height: 124px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .ads-list.view-grid .ad-thumb {
+      width: 100%;
+      height: 166px;
+      border-radius: 0;
+    }
+
+    .ad-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ads-list.view-grid .ad-body {
+      padding: 12px;
+    }
+
+    .ad-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ad-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ad-cat-path {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ad-price {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .ad-meta-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .ad-views-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 20px;
+      text-align: center;
+    }
+
+    /* Account & Quota Card */
+    .account-banner {
+      max-width: 1280px;
+      margin: 0 auto 56px;
+      padding: 0 16px;
+    }
+
+    .account-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+    }
+
+    .card-visual {
+      background: linear-gradient(135deg, #2b124c 0%, #522b5b 52%, #9f1239 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 158px;
+      box-shadow: 0 10px 24px rgba(43, 18, 76, 0.25);
+    }
+
+    .card-num-big {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .quota-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .img-preview-box {
+      margin-top: 8px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+    }
+
+    .img-preview-box.has-img {
+      display: flex;
+    }
+
+    .img-preview-box img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .detail-hero-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      background: var(--surface-2);
+    }
+
+    .admin-ad-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inspect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .badge-status {
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-pending {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-approved {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-rejected {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 120;
+      background: #18181b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 920px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-cat-bar {
+        display: flex;
+      }
+      .ads-list, .ads-list.view-grid {
+        grid-template-columns: 1fr;
+      }
+      .account-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brand-sub, .btn-label-desktop {
+        display: none;
+      }
+      .form-grid, .inspect-grid {
+        grid-template-columns: 1fr;
+      }
+      .ad-card {
+        padding: 9px;
+      }
+      .ad-thumb {
+        width: 104px;
+        height: 104px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" onclick="resetAllFilters(event)">
+        <div class="brand-logo-box" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="16" rx="4" stroke="#fff" stroke-width="2.2" />
+            <path d="M8 9.5L12 15L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="17.5" cy="6.5" r="2" fill="#fde047" />
+          </svg>
+        </div>
+        <div class="brand-title-wrap">
+          <span class="brand-name">ویترین</span>
+          <span class="brand-sub">بازار آنلاین خودرو، خدمات و کالا</span>
+        </div>
+      </a>
+
+      <div class="header-search">
+        <span class="search-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20L16.65 16.65" stroke-linecap="round" />
+          </svg>
+        </span>
+        <input id="searchInput" type="search" placeholder="جستجو در محصولات، خودرو، خدمات، استان، شهر و محله..." autocomplete="off" />
+        <button id="clearSearchBtn" class="search-clear" title="پاک کردن جستجو" style="display:none;">✕</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openViewSettingsModal()" title="تنظیمات بازدید و نمایش">
+          <span>👁️</span>
+          <span class="btn-label-desktop">تنظیمات بازدید</span>
+        </button>
+        <button class="icon-btn" onclick="openAdminModal()" title="پنل مدیریت">
+          <span>🛡️</span>
+          <span class="btn-label-desktop">مدیریت</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="تغییر تم">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="btn-primary" onclick="openPostModal()">
+          <span>+</span>
+          <span>ثبت آگهی</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sync & Quick Actions Strip -->
+  <div class="sync-strip">
+    <div class="sync-card">
+      <div class="sync-status-left">
+        <span class="dot" id="syncDot"></span>
+        <strong id="syncStatusText">در حال اتصال به دیتابیس ویترین...</strong>
+        <span class="pill-tag">پروژه: <span class="ltr-isolate">vitrin-app-480c8</span></span>
+        <span class="pill-tag brand" id="quotaHeaderBadge">سهمیه رایگان سالانه: ۳ / ۳</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="createQuickTestAd()">⚡ آگهی تستی سریع</button>
+        <button class="btn-secondary" onclick="scrollToAccountSection()">💳 حساب و تعرفه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="main-layout">
+    <!-- Desktop Sidebar Categories -->
+    <aside class="sidebar" aria-label="دسته‌بندی‌ها">
+      <div class="sidebar-title">
+        <span>دسته‌بندی‌ها</span>
+        <button style="font-size:0.75rem; color:var(--brand); font-weight:700;" onclick="selectCategory('all', null)">همه</button>
+      </div>
+      <div id="desktopCategoryTree"></div>
+    </aside>
+
+    <!-- Main Ads Column -->
+    <section class="content-col">
+      <!-- Mobile Category Chips -->
+      <div class="mobile-cat-bar" id="mobileCategoryChips"></div>
+
+      <!-- Toolbar -->
+      <div class="toolbar-card">
+        <div class="toolbar-left">
+          <strong id="activeFilterTitle" style="font-size:0.92rem;">همه آگهی‌ها</strong>
+          <span class="pill-tag num" id="adsCountBadge">۰ آگهی</span>
+          <select id="quickProvinceFilter" class="select-control" onchange="handleQuickProvinceChange()" title="فیلتر سریع استان">
+            <option value="all">همه استان‌ها</option>
+          </select>
+          <select id="quickCityFilter" class="select-control" onchange="renderAds()" title="فیلتر سریع شهر" disabled>
+            <option value="all">همه شهرها</option>
+          </select>
+          <button class="btn-secondary" onclick="toggleFilterPanel()">🎛️ فیلترهای بیشتر</button>
+        </div>
+
+        <div class="toolbar-right">
+          <select id="sortSelect" class="select-control" onchange="renderAds()">
+            <option value="newest">جدیدترین آگهی‌ها</option>
+            <option value="most_viewed">پربازدیدترین‌ها</option>
+            <option value="price_asc">ارزان‌ترین</option>
+            <option value="price_desc">گران‌ترین</option>
+          </select>
+
+          <div class="view-toggle" title="نوع چیدمان">
+            <button id="btnViewList" class="active" onclick="setLayoutMode('list')">☰ لیست</button>
+            <button id="btnViewGrid" onclick="setLayoutMode('grid')">⊞ شبکه</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Filter Panel -->
+      <div class="filter-panel" id="filterPanel">
+        <div class="field-group">
+          <label for="filterNeighborhood">محله (اختیاری)</label>
+          <input id="filterNeighborhood" type="text" class="input-control" placeholder="مثلاً: سعادت‌آباد، گوهردشت..." oninput="renderAds()" />
+        </div>
+        <div class="field-group">
+          <label for="filterCondition">وضعیت کالا / خدمت</label>
+          <select id="filterCondition" class="select-control" style="width:100%;" onchange="renderAds()">
+            <option value="all">همه وضعیت‌ها</option>
+            <option value="نو">نو / آکبند</option>
+            <option value="در حد نو">در حد نو</option>
+            <option value="کارکرده">کارکرده</option>
+            <option value="خدماتی">خدماتی / تخصصی</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="minPriceInput">حداقل قیمت (ریال)</label>
+          <input id="minPriceInput" type="number" class="input-control num" placeholder="مثلاً 500000" oninput="renderAds()" />
+        </div>
+        <div class="field-group">
+          <label for="maxPriceInput">حداکثر قیمت (ریال)</label>
+          <input id="maxPriceInput" type="number" class="input-control num" placeholder="بدون سقف" oninput="renderAds()" />
+        </div>
+        <div class="field-group" style="justify-content:flex-end;">
+          <button class="btn-secondary" style="justify-content:center; height:38px;" onclick="resetExtraFilters()">↺ پاک کردن فیلترها</button>
+        </div>
+      </div>
+
+      <!-- Ads List -->
+      <div class="ads-list" id="adsContainer"></div>
+    </section>
+  </main>
+
+  <!-- Account Card & Annual Pricing Section -->
+  <section class="account-banner" id="accountSection">
+    <div class="account-box">
+      <div class="card-visual">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:0.75rem; opacity:0.85;">حساب رسمی واریز تعرفه آگهی</div>
+            <div style="font-size:0.95rem; font-weight:800;">بانک سامان</div>
+          </div>
+          <button class="copy-btn" onclick="copyCardNumber()">📋 کپی شماره کارت</button>
+        </div>
+
+        <div class="card-num-big">
+          <span class="ltr-isolate" id="cardNumberDisplay">6219-8619-2300-5911</span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
+          <span>صاحب حساب: <strong>بابک شجاعی</strong></span>
+          <span style="opacity:0.85;">سامانه ویترین</span>
+        </div>
+      </div>
+
+      <div class="quota-box">
+        <div>
+          <div style="font-size:0.9rem; font-weight:800; margin-bottom:6px;">سهمیه سالانه و تعرفه آگهی</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);" id="quotaDetailsText">
+            تا ۳ آگهی اول در هر سال کاملاً رایگان است و از آگهی چهارم به بعد تعرفه آگهی محاسبه می‌شود.
+          </div>
+        </div>
+
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; font-size:0.8rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span>ثبت‌شده در سال جاری:</span>
+            <strong class="num" id="yearlyAdsCountText">۰ آگهی</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span>باقی‌مانده سهمیه رایگان:</span>
+            <strong class="num" id="freeRemainingText" style="color:var(--success);">۳ آگهی</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span>تعرفه آگهی بعدی امسال:</span>
+            <strong class="num" id="nextAdFeeText" style="color:var(--brand);">رایگان (۰ ریال)</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Post Ad Modal -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>ثبت آگهی جدید در ویترین</h3>
+        <button class="close-btn" onclick="closeModal('postModal')">✕</button>
+      </div>
+      <form id="postAdForm" onsubmit="submitAdForm(event)">
+        <div class="form-grid">
+          <div class="field-group form-full">
+            <label for="adTitle">عنوان آگهی *</label>
+            <input id="adTitle" type="text" class="input-control" required placeholder="مثلاً: پژو ۲۰۶ تیپ ۵ مدل ۱۳۹۹ یا خدمات لوله‌کشی ساختمان" />
+          </div>
+
+          <div class="field-group">
+            <label for="adCategory">دسته‌بندی اصلی *</label>
+            <select id="adCategory" class="input-control" required onchange="populateSubcategoriesSelect()"></select>
+          </div>
+
+          <div class="field-group">
+            <label for="adSubcategory">زیرمجموعه *</label>
+            <select id="adSubcategory" class="input-control" required></select>
+          </div>
+
+          <div class="field-group">
+            <label for="adProvince">استان *</label>
+            <select id="adProvince" class="input-control" required onchange="populateFormCitiesSelect()"></select>
+          </div>
+
+          <div class="field-group">
+            <label for="adCity">شهر *</label>
+            <select id="adCity" class="input-control" required></select>
+          </div>
+
+          <div class="field-group">
+            <label for="adNeighborhood">محله (اختیاری)</label>
+            <input id="adNeighborhood" type="text" class="input-control" placeholder="مثلاً: سعادت‌آباد، ولیعصر..." />
+          </div>
+
+          <div class="field-group">
+            <label for="adCondition">وضعیت *</label>
+            <select id="adCondition" class="input-control" required>
+              <option value="در حد نو">در حد نو</option>
+              <option value="نو">نو / آکبند</option>
+              <option value="کارکرده">کارکرده</option>
+              <option value="خدماتی">خدماتی / تخصصی</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="adPrice">قیمت (ریال) — ۰ یعنی توافقی</label>
+            <input id="adPrice" type="number" class="input-control num" min="0" value="0" />
+          </div>
+
+          <div class="field-group">
+            <label for="adPhone">شماره تماس آگهی‌دهنده</label>
+            <input id="adPhone" type="text" class="input-control" dir="ltr" placeholder="09120000000" />
+          </div>
+
+          <div class="field-group form-full">
+            <label for="adImageFile">انتخاب عکس از گالری / فایل</label>
+            <input id="adImageFile" type="file" accept="image/*" class="input-control" onchange="handleImageFileChange(event)" />
+          </div>
+
+          <div class="field-group form-full">
+            <label for="adImageUrl">یا لینک مستقیم عکس (اختیاری)</label>
+            <input id="adImageUrl" type="url" class="input-control" dir="ltr" placeholder="https://example.com/photo.jpg" oninput="handleImageUrlChange()" />
+            <div class="img-preview-box" id="imagePreviewBox">
+              <img id="imagePreviewThumb" src="" alt="پیش‌نمایش عکس" />
+              <div style="font-size:0.78rem; flex:1;">
+                <div>پیش‌نمایش تصویر انتخاب‌شده</div>
+                <button type="button" style="color:var(--danger); font-weight:700; margin-top:4px;" onclick="clearSelectedImage()">حذف عکس</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group form-full">
+            <label for="adDesc">توضیحات آگهی *</label>
+            <textarea id="adDesc" class="textarea-control" required placeholder="جزئیات کامل محصول، خودرو یا خدمات را بنویسید..."></textarea>
+          </div>
+
+          <div class="form-full" id="postFeeNotice" style="background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; font-size:0.8rem;"></div>
+
+          <div class="form-full" style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+            <button type="button" class="btn-secondary" onclick="closeModal('postModal')">انصراف</button>
+            <button type="submit" class="btn-primary" id="submitAdBtn">ارسال آگهی</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ad Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="detailTitle">جزئیات آگهی</h3>
+        <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- View Settings Modal -->
+  <div class="modal-backdrop" id="viewSettingsModal">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-head">
+        <h3>تنظیمات بازدید و نمایش</h3>
+        <button class="close-btn" onclick="closeModal('viewSettingsModal')">✕</button>
+      </div>
+
+      <div class="switch-row">
+        <div>
+          <div style="font-size:0.85rem; font-weight:700;">نمایش شمارنده بازدید روی آگهی‌ها</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">تعداد بازدید هر آگهی در کارت و صفحه جزئیات نشان داده شود</div>
+        </div>
+        <input type="checkbox" id="toggleShowViews" onchange="updateViewSettings()" />
+      </div>
+
+      <div class="switch-row">
+        <div>
+          <div style="font-size:0.85rem; font-weight:700;">شمارش خودکار بازدید هنگام باز کردن آگهی</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">هر بار که آگهی باز شود یک واحد به بازدید آن اضافه شود</div>
+        </div>
+        <input type="checkbox" id="toggleTrackViews" onchange="updateViewSettings()" />
+      </div>
+
+      <div class="field-group" style="margin-bottom:12px;">
+        <label for="settingsDefaultSort">ترتیب پیش‌فرض نمایش آگهی‌ها</label>
+        <select id="settingsDefaultSort" class="input-control" onchange="updateViewSettings()">
+          <option value="newest">جدیدترین آگهی‌ها</option>
+          <option value="most_viewed">پربازدیدترین‌ها</option>
+          <option value="price_asc">ارزان‌ترین</option>
+          <option value="price_desc">گران‌ترین</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn-primary" onclick="closeModal('viewSettingsModal')">ذخیره و بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>پنل مدیریت ویترین</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div id="adminLockBox">
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
+          برای بررسی، تایید، رد یا حذف آگهی‌ها رمز مدیریت را وارد کنید:
+        </p>
+        <div style="display:flex; gap:8px;">
+          <input id="adminPassInput" type="password" class="input-control" dir="ltr" placeholder="رمز عبور" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+          <button class="btn-primary" onclick="unlockAdmin()">ورود</button>
+        </div>
+      </div>
+
+      <div id="adminDashboardBox" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="chip active" id="adminTabAll" onclick="setAdminFilter('all')">همه</button>
+            <button class="chip" id="adminTabPending" onclick="setAdminFilter('pending')">در انتظار تایید</button>
+            <button class="chip" id="adminTabApproved" onclick="setAdminFilter('approved')">تاییدشده</button>
+            <button class="chip" id="adminTabRejected" onclick="setAdminFilter('rejected')">ردشده</button>
+          </div>
+          <button class="btn-secondary" onclick="lockAdmin()">خروج از پنل</button>
+        </div>
+        <div id="adminAdsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Pre-Approval Inspection Modal -->
+  <div class="modal-backdrop" id="inspectAdModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>بررسی کامل آگهی پیش از تایید</h3>
+        <button class="close-btn" onclick="closeModal('inspectAdModal')">✕</button>
+      </div>
+      <div id="inspectAdBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      increment
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      projectId: "vitrin-app-480c8"
+    };
+
+    const ADMIN_PASSCODE = "1234";
+    const CARD_NUMBER = "6219-8619-2300-5911";
+    const ACCOUNT_HOLDER = "بابک شجاعی";
+    const BANK_NAME = "بانک سامان";
+
+    const BASE_YEAR = 2026;
+    const FREE_ANNUAL_QUOTA = 3;
+    const BASE_FEE_IRR = 80000;
+    const ANNUAL_GROWTH_RATE = 0.2;
+
+    const PROVINCES_CITIES = {
+      "تهران": ["تهران", "شهریار", "اسلامشهر", "رباط‌کریم", "ورامین", "دماوند", "پردیس", "پاکدشت", "قدس", "ملارد", "پیشوا", "نسیم‌شهر", "بومهن", "رودهن", "فشم", "لواسان", "صالح‌آباد", "چهاردانگه", "کهریزک", "حسن‌آباد"],
+      "البرز": ["کرج", "فردیس", "نظرآباد", "هشتگرد", "ماهدشت", "طالقان", "اشتهارد", "کمال‌شهر", "محمدشهر", "مشکین‌دشت", "گرمدره"],
+      "اصفهان": ["اصفهان", "کاشان", "خمینی‌شهر", "نجف‌آباد", "شاهین‌شهر", "زرین‌شهر", "فولادشهر", "مبارکه", "آران و بیدگل", "نطنز", "اردستان", "خوانسار", "گلپایگان", "فریدون‌شهر", "سمیرم", "شهرضا", "تیران", "دولت‌آباد", "خور", "نائین", "بهارستان"],
+      "فارس": ["شیراز", "مرودشت", "کازرون", "فسا", "جهرم", "لار", "داراب", "آباده", "اقلید", "نورآباد", "فیروزآباد", "لامرد", "مهر", "صفاشهر", "سروستان", "خرامه", "زرقان", "استهبان", "نی‌ریز", "سپیدان"],
+      "خراسان رضوی": ["مشهد", "نیشابور", "سبزوار", "تربت حیدریه", "قوچان", "کاشمر", "تربت جام", "تایباد", "خواف", "گناباد", "درگز", "چناران", "سرخس", "فریمان", "بردسکن", "خلیل‌آباد", "مه ولات", "باخرز", "طرقبه", "شاندیز"],
+      "آذربایجان شرقی": ["تبریز", "مراغه", "مرند", "میانه", "اهر", "بناب", "سراب", "آذرشهر", "شبستر", "جلفا", "هریس", "عجب‌شیر", "ملکان", "اسکو", "بستان‌آباد", "ورزقان", "کلیبر", "خداآفرین", "هشترود", "ایلخچی"],
+      "آذربایجان غربی": ["ارومیه", "خوی", "مهاباد", "میاندوآب", "بوکان", "سلماس", "پیرانشهر", "سردشت", "نقده", "تکاب", "شاهین‌دژ", "ماکو", "شوط", "پلدشت", "اشنویه", "چایپاره"],
+      "خوزستان": ["اهواز", "آبادان", "خرمشهر", "دزفول", "ماهشهر", "بهبهان", "اندیمشک", "شوشتر", "شوش", "ایذه", "مسجدسلیمان", "رامهرمز", "شادگان", "سوسنگرد", "هویزه", "امیدیه", "رامشیر", "باغ‌ملک", "لالی", "هندیجان"],
+      "مازندران": ["ساری", "بابل", "آمل", "قائم‌شهر", "بابلسر", "نوشهر", "تنکابن", "چالوس", "محمودآباد", "نکا", "رامسر", "جویبار", "فریدونکنار", "بهشهر", "عباس‌آباد", "کلاردشت", "سوادکوه", "زیراب", "گلوگاه", "میاندورود"],
+      "گیلان": ["رشت", "بندر انزلی", "لاهیجان", "لنگرود", "آستانه اشرفیه", "تالش", "صومعه‌سرا", "رودسر", "رودبار", "فومن", "ماسال", "رضوانشهر", "املش", "سیاهکل", "خمام", "خشکبیجار", "منجیل", "کوچصفهان"],
+      "کرمان": ["کرمان", "رفسنجان", "سیرجان", "جیرفت", "بم", "زرند", "کهنوج", "بردسیر", "راور", "انار", "شهربابک", "عنبرآباد", "منوجان", "فهرج", "نرماشیر", "ریگان", "قلعه‌گنج", "رابر"],
+      "کرمانشاه": ["کرمانشاه", "اسلام‌آباد غرب", "جوانرود", "سرپل ذهاب", "سنقر", "کنگاور", "صحنه", "هرسین", "پاوه", "گیلانغرب", "قصر شیرین", "دالاهو", "روانسر", "ثلاث باباجانی"],
+      "قم": ["قم", "جعفریه", "کهک", "دستجرد", "سلفچگان", "قنوات"],
+      "مرکزی": ["اراک", "ساوه", "خمین", "محلات", "دلیجان", "شازند", "تفرش", "آشتیان", "کمیجان", "خنداب", "فراهان", "مامونیه", "مهاجران"],
+      "همدان": ["همدان", "ملایر", "نهاوند", "تویسرکان", "کبودرآهنگ", "اسدآباد", "بهار", "رزن", "فامنین"],
+      "یزد": ["یزد", "میبد", "اردکان", "مهریز", "ابرکوه", "بافق", "تفت", "اشکذر", "هرات", "خضرآباد"],
+      "اردبیل": ["اردبیل", "پارس‌آباد", "مشگین‌شهر", "خلخال", "گرمی", "نمین", "نیر", "کوثر", "بیله‌سوار", "اصلاندوز", "سرعین"],
+      "زنجان": ["زنجان", "ابهر", "خرمدره", "قیدار", "آب‌بر", "سلطانیه", "زرین‌آباد", "ماه‌نشان"],
+      "گلستان": ["گرگان", "گنبد کاووس", "علی‌آباد کتول", "آق‌قلا", "بندر ترکمن", "کردکوی", "مینودشت", "آزادشهر", "گالیکش", "کلاله", "مراوه‌تپه", "بندر گز", "گمیشان"],
+      "لرستان": ["خرم‌آباد", "بروجرد", "دورود", "کوهدشت", "الیگودرز", "نورآباد", "ازنا", "پلدختر", "الشتر", "سپیددشت", "معمولان"],
+      "کردستان": ["سنندج", "سقز", "مریوان", "بانه", "قروه", "کامیاران", "بیجار", "دیواندره", "دهگلان", "سروآباد"],
+      "کهگیلویه و بویراحمد": ["یاسوج", "دوگنبدان", "دهدشت", "لیکک", "چرام", "سی‌سخت", "باشت", "لنده"],
+      "بوشهر": ["بوشهر", "برازجان", "بندر کنگان", "بندر گناوه", "عسلویه", "خورموج", "اهرم", "جم", "دیلم", "دیر", "بندر ریگ"],
+      "چهارمحال و بختیاری": ["شهرکرد", "بروجن", "فرخ‌شهر", "فارسان", "لردگان", "اردل", "کوهرنگ", "بن", "سامان", "کیار", "فلارد"],
+      "هرمزگان": ["بندرعباس", "میناب", "کیش", "قشم", "بندر لنگه", "رودان", "حاجی‌آباد", "بستک", "پارسیان", "جاسک", "خمیر", "ابوموسی"],
+      "ایلام": ["ایلام", "دهلران", "آبدانان", "ایوان", "مهران", "دره‌شهر", "ملکشاهی", "سرابله", "بدره", "چوار"],
+      "خراسان شمالی": ["بجنورد", "شیروان", "اسفراین", "آشخانه", "جاجرم", "گرمه", "فاروج", "راز"],
+      "خراسان جنوبی": ["بیرجند", "قائن", "فردوس", "طبس", "نهبندان", "سربیشه", "بشرویه", "سرایان", "خوسف", "درمیان"],
+      "سمنان": ["سمنان", "شاهرود", "دامغان", "گرمسار", "مهدی‌شهر", "آرادان", "میامی", "بسطام"],
+      "سیستان و بلوچستان": ["زاهدان", "چابهار", "ایرانشهر", "زابل", "سراوان", "خاش", "نیک‌شهر", "کنارک", "سرباز", "دلگان", "فنوج", "مهرستان", "قصرقند", "میرجاوه", "زهک", "هامون", "هیرمند"],
+      "قزوین": ["قزوین", "تاکستان", "آبیک", "الوند", "بوئین‌زهرا", "اقبالیه", "محمدیه", "محمودآباد نمونه", "ضیاءآباد", "شال"]
+    };
+
+    const CATEGORIES = [
+      {
+        id: "vehicles",
+        name: "خودرو و ماشین",
+        icon: "🚗",
+        subcategories: [
+          "سواری و سدان",
+          "شاسی‌بلند و کراس‌اوور",
+          "وانت و بارکش",
+          "کامیون، کشنده و تریلی",
+          "موتور سیکلت و اسکوتر",
+          "لوازم یدکی و مصرفی",
+          "لاستیک و رینگ",
+          "صوتی، تصویری و تیونینگ خودرو",
+          "کارشناسی، مکانیکی و تعمیرات خودرو",
+          "اجاره خودرو و تشریفات"
+        ]
+      },
+      {
+        id: "services",
+        name: "خدمات و کارهای فنی",
+        icon: "🛠️",
+        subcategories: [
+          "تعمیرات لوازم خانگی و یخچال/لباسشویی",
+          "لوله‌کشی، تاسیسات، پکیج و کولر",
+          "برقکاری، تابلو برق و سیستم امنیتی/دوربین",
+          "نظافت منزل، راه‌پله و شرکت‌ها",
+          "حمل‌ونقل، باربری، وانت و اسباب‌کشی",
+          "نجاری، کابینت، کناف و دکوراسیون",
+          "بنایی، کاشی‌کاری، ایزوگام و نقاشی ساختمان",
+          "جوشکاری، آهنگری و در و پنجره",
+          "تعمیر موبایل، لپ‌تاپ، کامپیوتر و کنسول",
+          "خیاطی، خشکشویی، قالی‌شویی و مبل‌شویی",
+          "باغبانی، سم‌پاشی و فضای سبز",
+          "خدمات چاپ، تبلیغات، طراحی و مجالس"
+        ]
+      },
+      {
+        id: "jobs",
+        name: "استخدام و کاریابی",
+        icon: "💼",
+        subcategories: [
+          "فروش، بازاریابی، ویزیتوری و پشتیبانی",
+          "حسابداری، مالی، اداری و مدیریت دفتر",
+          "برنامه‌نویسی، طراحی سایت، شبکه و IT",
+          "طراحی گرافیک، تولید محتوا، سئو و سوشال‌مدیا",
+          "مهندسی عمران، معماری، برق، مکانیک و صنایع",
+          "فنی، استادکار، مکانیک و اپراتور خط تولید",
+          "رانندگی، پیک موتوری، توزیع و انبارداری",
+          "آشپزی، سرآشپز، باریستا، سالن‌دار و هتلداری",
+          "بهداشت، درمان، پرستاری، داروخانه و مطب",
+          "آموزش، تدریس خصوصی و مربی‌گری",
+          "نگهبانی، حراست، خدمات و نظافت",
+          "دورکاری، پروژه‌ای و کارآموزی"
+        ]
+      },
+      {
+        id: "realestate",
+        name: "املاک و مسکن",
+        icon: "🏠",
+        subcategories: [
+          "فروش آپارتمان و خانه ویلایی",
+          "رهن و اجاره آپارتمان و مسکونی",
+          "دفتر کار، مطب و مغازه تجاری",
+          "سوله، انبار، کارگاه و زمین صنعتی",
+          "زمین، کلنگی و مشارکت در ساخت",
+          "ویلا، باغ و سرایدار/کوتاه‌مدت"
+        ]
+      },
+      {
+        id: "digital",
+        name: "کالای دیجیتال",
+        icon: "📱",
+        subcategories: [
+          "گوشی موبایل",
+          "لپ‌تاپ، کیس و مانیتور",
+          "تبلت، کتاب‌خوان و ساعت هوشمند",
+          "کنسول بازی، بازی و تجهیزات گیمینگ",
+          "تلویزیون، سیستم صوتی و دوربین عکاسی",
+          "مودم، تجهیزات شبکه و لوازم جانبی دیجیتال"
+        ]
+      },
+      {
+        id: "home",
+        name: "لوازم خانه و آشپزخانه",
+        icon: "🛋️",
+        subcategories: [
+          "مبلمان، راحتی، اداری و میز و صندلی",
+          "یخچال، فریزر، ماشین لباسشویی و ظرفشویی",
+          "اجاق گاز، هود، مایکروویو و لوازم برقی کوچک",
+          "فرش، قالیچه، موکت، پرده و دکوراسیون",
+          "سرویس خواب، تشک و کمد",
+          "ظروف، قابلمه و لوازم سرو و پذیرایی"
+        ]
+      },
+      {
+        id: "industrial",
+        name: "تجهیزات صنعتی و تجاری",
+        icon: "🏭",
+        subcategories: [
+          "ماشین‌آلات تولیدی، کارگاهی و بسته‌بندی",
+          "تجهیزات رستوران، کافه، فست‌فود و قنادی",
+          "تجهیزات فروشگاهی، قفسه، بارکدخوان و صندوق",
+          "ژنراتور، پمپ آب، کمپرسور و ابزارآلات صنعتی",
+          "تجهیزات پزشکی، آزمایشگاهی و دندانپزشکی"
+        ]
+      },
+      {
+        id: "education",
+        name: "آموزش و دوره‌های تخصصی",
+        icon: "🎓",
+        subcategories: [
+          "کنکور، دروس مدرسه و تقویتی",
+          "زبان‌های خارجی و مکالمه",
+          "برنامه‌نویسی، هوش مصنوعی، ICDL و نرم‌افزار",
+          "دوره‌های فنی‌وحرفه‌ای، حسابداری و بورس",
+          "موسیقی، نقاشی، خوشنویسی و هنر"
+        ]
+      },
+      {
+        id: "health_beauty",
+        name: "زیبایی، سلامت و مراقبت",
+        icon: "✨",
+        subcategories: [
+          "آرایشگاه، پیرایش و خدمات زیبایی",
+          "لوازم آرایشی، بهداشتی و عطر و ادکلن",
+          "ماساژ، اسپا و مراقبت پوست و مو",
+          "تجهیزات سلامت، توانبخشی و مکمل‌ها"
+        ]
+      },
+      {
+        id: "personal",
+        name: "وسایل شخصی و مد",
+        icon: "👜",
+        subcategories: [
+          "پوشاک مردانه، زنانه و بچگانه",
+          "کفش، کتانی و دمپایی",
+          "کیف، کوله، ساعت و زیورآلات",
+          "لوازم کودک، کالسکه و سیسمونی"
+        ]
+      },
+      {
+        id: "sports_leisure",
+        name: "سرگرمی، ورزش و سفر",
+        icon: "⚽",
+        subcategories: [
+          "دوچرخه، اسکوتر و لوازم ورزشی",
+          "تجهیزات بدنسازی و ورزش‌های رزمی/توپی",
+          "آلات موسیقی و تجهیزات صدا",
+          "کتاب، مجله، لوازم التحریر و بازی فکری",
+          "تجهیزات کمپینگ، کوهنوردی و سفر"
+        ]
+      },
+      {
+        id: "agriculture_animals",
+        name: "کشاورزی، دام و حیوانات",
+        icon: "🌿",
+        subcategories: [
+          "حیوانات خانگی، پرندگان و آکواریوم",
+          "دام، طیور، زنبورعسل و خوراک دام/طیور",
+          "تراکتور، ادوات کشاورزی، آبیاری و گلخانه",
+          "نهال، بذر، کود و محصولات کشاورزی"
+        ]
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      LOCAL_ADS: "vitrin_local_ads_v3",
+      THEME: "vitrin_theme_v1",
+      VIEW_SETTINGS: "vitrin_view_settings_v1"
+    };
+
+    const state = {
+      ads: [],
+      selectedCategory: "all",
+      selectedSubcategory: null,
+      searchQuery: "",
+      layoutMode: "list",
+      isAdminUnlocked: false,
+      adminFilter: "all",
+      selectedImageData: "",
+      syncMode: "connecting",
+      viewSettings: {
+        showViews: true,
+        trackViews: true,
+        defaultSort: "newest"
+      }
+    };
+
+    let db = null;
+
+    function registerPwaAssets() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#d92b4b"/><path d="M52 64L96 132L140 64" stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="146" cy="46" r="14" fill="#fde047"/></svg>`;
+        const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
+
+        const linkIcon = document.createElement("link");
+        linkIcon.rel = "icon";
+        linkIcon.type = "image/svg+xml";
+        linkIcon.href = iconUrl;
+        document.head.appendChild(linkIcon);
+
+        const manifest = {
+          name: "ویترین | Vitrin",
+          short_name: "ویترین",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#f4f5f7",
+          theme_color: "#d92b4b",
+          dir: "rtl",
+          lang: "fa",
+          icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const linkManifest = document.createElement("link");
+        linkManifest.rel = "manifest";
+        linkManifest.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(linkManifest);
+
+        if ("serviceWorker" in navigator) {
+          const swCode = `
+            self.addEventListener("install", (e) => self.skipWaiting());
+            self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2800);
+    }
+
+    function formatIRR(amount) {
+      const num = Number(amount || 0);
+      if (num <= 0) return "توافقی";
+      return `${num.toLocaleString("fa-IR")} ریال`;
+    }
+
+    function formatNumberFa(num) {
+      return Number(num || 0).toLocaleString("fa-IR");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatLocationLabel(ad) {
+      const parts = [ad.province, ad.city, ad.neighborhood].filter(Boolean);
+      return parts.length ? parts.join("، ") : "ایران";
+    }
+
+    function defaultThumbnailForCategory(catId) {
+      const palette = {
+        vehicles: ["#1e3a8a", "#2563eb", "🚗"],
+        services: ["#7c2d12", "#ea580c", "🛠️"],
+        realestate: ["#064e3b", "#059669", "🏠"],
+        digital: ["#312e81", "#4f46e5", "📱"],
+        home: ["#701a75", "#c026d3", "🛋️"]
+      };
+      const [c1, c2, emoji] = palette[catId] || ["#4c1d95", "#7c3aed", "✨"];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+        <rect width="320" height="240" fill="url(#g)"/>
+        <text x="160" y="132" text-anchor="middle" font-size="64">${emoji}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    function getCurrentCalendarYear() {
+      return new Date().getFullYear();
+    }
+
+    // Silent annual compounding calculation: 3 free ads per year, 80,000 IRR base in 2026, +20% per year.
+    function calculateAnnualFeeForAdNumber(adNumberInYear, targetYear = getCurrentCalendarYear()) {
+      if (adNumberInYear <= FREE_ANNUAL_QUOTA) {
+        return 0;
+      }
+      const yearsDiff = Math.max(0, targetYear - BASE_YEAR);
+      const compoundedBase = BASE_FEE_IRR * Math.pow(1 + ANNUAL_GROWTH_RATE, yearsDiff);
+      return Math.round(compoundedBase);
+    }
+
+    function updateQuotaSummaryUI() {
+      const currentYear = getCurrentCalendarYear();
+      const yearlyAds = state.ads.filter((ad) => {
+        const d = new Date(ad.createdAt || Date.now());
+        return d.getFullYear() === currentYear;
+      });
+      const count = yearlyAds.length;
+      const freeRemaining = Math.max(0, FREE_ANNUAL_QUOTA - count);
+      const nextAdFee = calculateAnnualFeeForAdNumber(count + 1, currentYear);
+
+      document.getElementById("quotaHeaderBadge").textContent =
+        `سهمیه رایگان سالانه: ${formatNumberFa(freeRemaining)} / ${formatNumberFa(FREE_ANNUAL_QUOTA)}`;
+      document.getElementById("yearlyAdsCountText").textContent = `${formatNumberFa(count)} آگهی`;
+      document.getElementById("freeRemainingText").textContent = `${formatNumberFa(freeRemaining)} آگهی`;
+      document.getElementById("nextAdFeeText").textContent =
+        nextAdFee === 0 ? "رایگان (۰ ریال)" : `${formatNumberFa(nextAdFee)} ریال`;
+
+      const noticeEl = document.getElementById("postFeeNotice");
+      if (noticeEl) {
+        if (nextAdFee === 0) {
+          noticeEl.innerHTML = `✅ این آگهی در چارچوب <strong>۳ آگهی رایگان سالانه</strong> قرار دارد و هزینه آن <strong>رایگان</strong> است.`;
+        } else {
+          noticeEl.innerHTML = `💳 تعرفه این آگهی <strong>${formatNumberFa(nextAdFee)} ریال</strong> است. واریز به کارت <span class="ltr-isolate"><strong>${CARD_NUMBER}</strong></span> (${BANK_NAME} — ${ACCOUNT_HOLDER}).`;
+        }
+      }
+    }
+
+    function loadLocalAds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.LOCAL_ADS);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalAds(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.LOCAL_ADS, JSON.stringify(list));
+      } catch {}
+    }
+
+    function setSyncStatus(mode, text) {
+      state.syncMode = mode;
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncStatusText");
+      dot.className = "dot";
+      if (mode === "live") dot.classList.add("live");
+      if (mode === "local") dot.classList.add("local");
+      label.textContent = text;
+    }
+
+    function initFirebaseSync() {
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        db = getFirestore(app);
+        const adsRef = collection(db, "ads");
+
+        onSnapshot(
+          adsRef,
+          (snapshot) => {
+            const remoteAds = snapshot.docs.map((d) => ({
+              id: d.id,
+              source: "firestore",
+              ...d.data()
+            }));
+            state.ads = remoteAds;
+            saveLocalAds(remoteAds);
+            setSyncStatus("live", "همگام‌سازی زنده با Firestore فعال است");
+            updateQuotaSummaryUI();
+            renderAds();
+            if (state.isAdminUnlocked) renderAdminAds();
+          },
+          () => {
+            const local = loadLocalAds();
+            state.ads = local;
+            setSyncStatus("local", "حالت محلی فعال (در انتظار دسترسی Firestore)");
+            updateQuotaSummaryUI();
+            renderAds();
+            if (state.isAdminUnlocked) renderAdminAds();
+          }
+        );
+      } catch {
+        const local = loadLocalAds();
+        state.ads = local;
+        setSyncStatus("local", "حالت محلی فعال");
+        updateQuotaSummaryUI();
+        renderAds();
+      }
+    }
+
+    async function createAdDocument(adPayload) {
+      if (db && state.syncMode === "live") {
+        try {
+          const docRef = await addDoc(collection(db, "ads"), adPayload);
+          return { id: docRef.id, ...adPayload, source: "firestore" };
+        } catch (err) {
+          console.warn("Firestore write fallback:", err);
+        }
+      }
+      const localItem = {
+        id: "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        ...adPayload,
+        source: "local"
+      };
+      const updated = [localItem, ...state.ads];
+      state.ads = updated;
+      saveLocalAds(updated);
+      updateQuotaSummaryUI();
+      renderAds();
+      if (state.isAdminUnlocked) renderAdminAds();
+      return localItem;
+    }
+
+    async function updateAdStatus(adId, newStatus) {
+      const target = state.ads.find((a) => a.id === adId);
+      if (!target) return;
+
+      if (db && target.source === "firestore") {
+        try {
+          await updateDoc(doc(db, "ads", adId), { status: newStatus });
+          showToast(newStatus === "approved" ? "آگهی تایید و منتشر شد" : "وضعیت آگهی تغییر کرد");
+          return;
+        } catch {}
+      }
+      target.status = newStatus;
+      saveLocalAds(state.ads);
+      renderAds();
+      renderAdminAds();
+      showToast("وضعیت آگهی به‌روزرسانی شد");
+    }
+
+    async function deleteAdById(adId) {
+      const target = state.ads.find((a) => a.id === adId);
+      if (!target) return;
+
+      if (db && target.source === "firestore") {
+        try {
+          await deleteDoc(doc(db, "ads", adId));
+          showToast("آگهی حذف شد");
+          return;
+        } catch {}
+      }
+      state.ads = state.ads.filter((a) => a.id !== adId);
+      saveLocalAds(state.ads);
+      renderAds();
+      renderAdminAds();
+      showToast("آگهی حذف شد");
+    }
+
+    async function incrementAdViews(ad) {
+      if (!state.viewSettings.trackViews) return;
+      ad.views = Number(ad.views || 0) + 1;
+
+      if (db && ad.source === "firestore") {
+        try {
+          await updateDoc(doc(db, "ads", ad.id), { views: increment(1) });
+          return;
+        } catch {}
+      }
+      saveLocalAds(state.ads);
+      renderAds();
+    }
+
+    /* Location Selects */
+    function initLocationSelects() {
+      const quickProv = document.getElementById("quickProvinceFilter");
+      const formProv = document.getElementById("adProvince");
+      const provNames = Object.keys(PROVINCES_CITIES);
+
+      quickProv.innerHTML = `<option value="all">همه استان‌ها</option>` +
+        provNames.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+
+      formProv.innerHTML = provNames
+        .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+        .join("");
+      formProv.value = "تهران";
+      populateFormCitiesSelect();
+    }
+
+    window.handleQuickProvinceChange = function () {
+      const prov = document.getElementById("quickProvinceFilter").value;
+      const quickCity = document.getElementById("quickCityFilter");
+      if (prov === "all" || !PROVINCES_CITIES[prov]) {
+        quickCity.innerHTML = `<option value="all">همه شهرها</option>`;
+        quickCity.disabled = true;
+      } else {
+        quickCity.disabled = false;
+        quickCity.innerHTML = `<option value="all">همه شهرهای ${escapeHtml(prov)}</option>` +
+          PROVINCES_CITIES[prov].map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      }
+      renderAds();
+    };
+
+    window.populateFormCitiesSelect = function () {
+      const prov = document.getElementById("adProvince").value;
+      const citySelect = document.getElementById("adCity");
+      const cities = PROVINCES_CITIES[prov] || [prov];
+      citySelect.innerHTML = cities
+        .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join("");
+    };
+
+    /* Category Tree & Chips */
+    function renderCategoryUI() {
+      const treeEl = document.getElementById("desktopCategoryTree");
+      const mobileChipsEl = document.getElementById("mobileCategoryChips");
+
+      let chipsHtml = `<button class="chip ${state.selectedCategory === "all" ? "active" : ""}" onclick="selectCategory('all', null)">همه دسته‌ها</button>`;
+      for (const cat of CATEGORIES) {
+        const active = state.selectedCategory === cat.id && !state.selectedSubcategory;
+        chipsHtml += `<button class="chip ${active ? "active" : ""}" onclick="selectCategory('${cat.id}', null)">${cat.icon} ${cat.name}</button>`;
+      }
+      mobileChipsEl.innerHTML = chipsHtml;
+
+      let treeHtml = `<div class="cat-group">
+        <button class="cat-main-btn ${state.selectedCategory === "all" ? "active" : ""}" onclick="selectCategory('all', null)">
+          <span class="cat-btn-left"><span>🗂️</span><span>همه آگهی‌ها</span></span>
+        </button>
+      </div>`;
+
+      for (const cat of CATEGORIES) {
+        const isCatActive = state.selectedCategory === cat.id;
+        treeHtml += `<div class="cat-group">
+          <button class="cat-main-btn ${isCatActive && !state.selectedSubcategory ? "active" : ""}" onclick="selectCategory('${cat.id}', null)">
+            <span class="cat-btn-left"><span>${cat.icon}</span><span>${cat.name}</span></span>
+            <span style="font-size:0.72rem; opacity:0.65;">${isCatActive ? "▾" : "◂"}</span>
+          </button>`;
+
+        if (isCatActive) {
+          treeHtml += `<div class="subcat-list">`;
+          for (const sub of cat.subcategories) {
+            const isSubActive = state.selectedSubcategory === sub;
+            treeHtml += `<button class="subcat-btn ${isSubActive ? "active" : ""}" onclick="selectCategory('${cat.id}', '${escapeHtml(sub)}')">
+              <span>${escapeHtml(sub)}</span>
+            </button>`;
+          }
+          treeHtml += `</div>`;
+        }
+        treeHtml += `</div>`;
+      }
+
+      treeEl.innerHTML = treeHtml;
+    }
+
+    window.selectCategory = function (catId, subcat) {
+      state.selectedCategory = catId;
+      state.selectedSubcategory = subcat || null;
+      renderCategoryUI();
+      renderAds();
+    };
+
+    window.resetAllFilters = function (e) {
+      if (e) e.preventDefault();
+      state.selectedCategory = "all";
+      state.selectedSubcategory = null;
+      state.searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      document.getElementById("quickProvinceFilter").value = "all";
+      handleQuickProvinceChange();
+      resetExtraFilters();
+      renderCategoryUI();
+      renderAds();
+    };
+
+    window.resetExtraFilters = function () {
+      document.getElementById("filterNeighborhood").value = "";
+      document.getElementById("filterCondition").value = "all";
+      document.getElementById("minPriceInput").value = "";
+      document.getElementById("maxPriceInput").value = "";
+      renderAds();
+    };
+
+    window.toggleFilterPanel = function () {
+      document.getElementById("filterPanel").classList.toggle("open");
+    };
+
+    window.setLayoutMode = function (mode) {
+      state.layoutMode = mode;
+      const container = document.getElementById("adsContainer");
+      const btnList = document.getElementById("btnViewList");
+      const btnGrid = document.getElementById("btnViewGrid");
+      if (mode === "grid") {
+        container.classList.add("view-grid");
+        btnGrid.classList.add("active");
+        btnList.classList.remove("active");
+      } else {
+        container.classList.remove("view-grid");
+        btnList.classList.add("active");
+        btnGrid.classList.remove("active");
+      }
+    };
+
+    function getFilteredSortedAds() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const prov = document.getElementById("quickProvinceFilter").value;
+      const city = document.getElementById("quickCityFilter").value;
+      const hood = document.getElementById("filterNeighborhood").value.trim().toLowerCase();
+      const cond = document.getElementById("filterCondition").value;
+      const minP = Number(document.getElementById("minPriceInput").value || 0);
+      const maxP = Number(document.getElementById("maxPriceInput").value || 0);
+      const sortBy = document.getElementById("sortSelect").value;
+
+      let list = state.ads.filter((ad) => (ad.status || "pending") === "approved");
+
+      if (state.selectedCategory !== "all") {
+        list = list.filter((ad) => ad.categoryId === state.selectedCategory);
+      }
+      if (state.selectedSubcategory) {
+        list = list.filter((ad) => ad.subcategory === state.selectedSubcategory);
+      }
+      if (prov !== "all") {
+        list = list.filter((ad) => (ad.province || "") === prov);
+      }
+      if (city !== "all") {
+        list = list.filter((ad) => (ad.city || "") === city);
+      }
+      if (hood) {
+        list = list.filter((ad) => (ad.neighborhood || "").toLowerCase().includes(hood));
+      }
+      if (cond !== "all") {
+        list = list.filter((ad) => ad.condition === cond);
+      }
+      if (minP > 0) {
+        list = list.filter((ad) => Number(ad.price || 0) >= minP);
+      }
+      if (maxP > 0) {
+        list = list.filter((ad) => Number(ad.price || 0) <= maxP);
+      }
+      if (q) {
+        list = list.filter((ad) => {
+          const hay = [
+            ad.title,
+            ad.description,
+            ad.province,
+            ad.city,
+            ad.neighborhood,
+            ad.categoryName,
+            ad.subcategory,
+            ad.condition
+          ]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      list.sort((a, b) => {
+        if (sortBy === "most_viewed") return Number(b.views || 0) - Number(a.views || 0);
+        if (sortBy === "price_asc") return Number(a.price || 0) - Number(b.price || 0);
+        if (sortBy === "price_desc") return Number(b.price || 0) - Number(a.price || 0);
+        return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+      });
+
+      return list;
+    }
+
+    function updateActiveTitleBadge(count) {
+      let titleText = "همه آگهی‌ها";
+      if (state.selectedCategory !== "all") {
+        const cat = CATEGORIES.find((c) => c.id === state.selectedCategory);
+        titleText = cat ? cat.name : "دسته‌بندی";
+        if (state.selectedSubcategory) {
+          titleText += ` › ${state.selectedSubcategory}`;
+        }
+      }
+      const prov = document.getElementById("quickProvinceFilter").value;
+      const city = document.getElementById("quickCityFilter").value;
+      if (prov !== "all") {
+        titleText += ` • ${prov}`;
+        if (city !== "all") titleText += ` / ${city}`;
+      }
+      if (state.searchQuery.trim()) {
+        titleText += ` | جستجو: «${state.searchQuery.trim()}»`;
+      }
+      document.getElementById("activeFilterTitle").textContent = titleText;
+      document.getElementById("adsCountBadge").textContent = `${formatNumberFa(count)} آگهی`;
+    }
+
+    window.renderAds = function () {
+      const container = document.getElementById("adsContainer");
+      const ads = getFilteredSortedAds();
+      updateActiveTitleBadge(ads.length);
+
+      if (!ads.length) {
+        container.innerHTML = `<div class="empty-state">
+          <div style="font-size:2rem; margin-bottom:8px;">🔍</div>
+          <div style="font-size:0.96rem; font-weight:700; margin-bottom:6px;">آگهی مطابق با جستجو یا فیلتر پیدا نشد</div>
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">می‌توانید استان، شهر یا دسته‌بندی را تغییر دهید یا آگهی جدید ثبت کنید.</div>
+          <button class="btn-primary" onclick="openPostModal()">+ ثبت آگهی جدید</button>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = ads
+        .map((ad) => {
+          const imgSrc = ad.image || defaultThumbnailForCategory(ad.categoryId);
+          const viewsHtml = state.viewSettings.showViews
+            ? `<span class="ad-views-badge num">👁️ ${formatNumberFa(ad.views || 0)}</span>`
+            : "";
+
+          return `<article class="ad-card" onclick="openAdDetail('${ad.id}')">
+            <img class="ad-thumb" src="${imgSrc}" alt="${escapeHtml(ad.title)}" loading="lazy" />
+            <div class="ad-body">
+              <div>
+                <div class="ad-top-row">
+                  <h2 class="ad-title">${escapeHtml(ad.title)}</h2>
+                </div>
+                <div class="ad-cat-path">${escapeHtml(ad.categoryName || "")}${ad.subcategory ? " › " + escapeHtml(ad.subcategory) : ""}</div>
+              </div>
+
+              <div>
+                <div class="ad-price num">${formatIRR(ad.price)}</div>
+                <div class="ad-meta-foot" style="margin-top:4px;">
+                  <span>${escapeHtml(formatLocationLabel(ad))} • ${escapeHtml(ad.condition || "")}</span>
+                  ${viewsHtml}
+                </div>
+              </div>
+            </div>
+          </article>`;
+        })
+        .join("");
+    };
+
+    window.openAdDetail = async function (adId) {
+      const ad = state.ads.find((item) => item.id === adId);
+      if (!ad) return;
+
+      await incrementAdViews(ad);
+
+      document.getElementById("detailTitle").textContent = ad.title;
+      const imgSrc = ad.image || defaultThumbnailForCategory(ad.categoryId);
+
+      document.getElementById("detailContent").innerHTML = `
+        <img class="detail-hero-img" src="${imgSrc}" alt="${escapeHtml(ad.title)}" />
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <span class="pill-tag brand">${escapeHtml(ad.categoryName || "")}${ad.subcategory ? " › " + escapeHtml(ad.subcategory) : ""}</span>
+          <span class="pill-tag num">👁️ بازدید: ${formatNumberFa(ad.views || 0)}</span>
+        </div>
+        <div class="ad-price num" style="font-size:1.1rem; margin-bottom:10px;">${formatIRR(ad.price)}</div>
+        <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
+          📍 موقعیت: <strong>${escapeHtml(formatLocationLabel(ad))}</strong> &nbsp;|&nbsp; وضعیت: <strong>${escapeHtml(ad.condition || "-")}</strong>
+        </div>
+        <p style="white-space:pre-line; font-size:0.9rem; margin:0 0 16px;">${escapeHtml(ad.description || "")}</p>
+        <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px; font-size:0.84rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span>تماس با آگهی‌دهنده:</span>
+          <strong class="ltr-isolate">${escapeHtml(ad.phone || "ثبت نشده")}</strong>
+        </div>
+      `;
+
+      openModal("detailModal");
+    };
+
+    function populateCategorySelects() {
+      const catSelect = document.getElementById("adCategory");
+      catSelect.innerHTML = CATEGORIES.map(
+        (c) => `<option value="${c.id}">${c.icon} ${c.name}</option>`
+      ).join("");
+      if (state.selectedCategory !== "all") {
+        catSelect.value = state.selectedCategory;
+      }
+      populateSubcategoriesSelect();
+    }
+
+    window.populateSubcategoriesSelect = function () {
+      const catId = document.getElementById("adCategory").value;
+      const subSelect = document.getElementById("adSubcategory");
+      const cat = CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
+      subSelect.innerHTML = cat.subcategories
+        .map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`)
+        .join("");
+      if (state.selectedSubcategory && cat.subcategories.includes(state.selectedSubcategory)) {
+        subSelect.value = state.selectedSubcategory;
+      }
+    };
+
+    window.openPostModal = function () {
+      populateCategorySelects();
+      updateQuotaSummaryUI();
+      openModal("postModal");
+    };
+
+    window.handleImageFileChange = function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        state.selectedImageData = ev.target.result || "";
+        document.getElementById("adImageUrl").value = "";
+        showImagePreview(state.selectedImageData);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.handleImageUrlChange = function () {
+      const url = document.getElementById("adImageUrl").value.trim();
+      state.selectedImageData = url;
+      showImagePreview(url);
+    };
+
+    function showImagePreview(src) {
+      const box = document.getElementById("imagePreviewBox");
+      const img = document.getElementById("imagePreviewThumb");
+      if (src) {
+        img.src = src;
+        box.classList.add("has-img");
+      } else {
+        img.src = "";
+        box.classList.remove("has-img");
+      }
+    }
+
+    window.clearSelectedImage = function () {
+      state.selectedImageData = "";
+      document.getElementById("adImageFile").value = "";
+      document.getElementById("adImageUrl").value = "";
+      showImagePreview("");
+    };
+
+    window.submitAdForm = async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitAdBtn");
+      btn.disabled = true;
+
+      const catId = document.getElementById("adCategory").value;
+      const catObj = CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
+      const subcat = document.getElementById("adSubcategory").value;
+      const province = document.getElementById("adProvince").value;
+      const city = document.getElementById("adCity").value;
+      const neighborhood = document.getElementById("adNeighborhood").value.trim();
+
+      const currentYear = getCurrentCalendarYear();
+      const yearlyCount = state.ads.filter(
+        (a) => new Date(a.createdAt || Date.now()).getFullYear() === currentYear
+      ).length;
+      const feeIRR = calculateAnnualFeeForAdNumber(yearlyCount + 1, currentYear);
+
+      const payload = {
+        title: document.getElementById("adTitle").value.trim(),
+        categoryId: catObj.id,
+        categoryName: catObj.name,
+        subcategory: subcat,
+        province,
+        city,
+        neighborhood,
+        condition: document.getElementById("adCondition").value,
+        price: Number(document.getElementById("adPrice").value || 0),
+        phone: document.getElementById("adPhone").value.trim(),
+        image: state.selectedImageData || "",
+        description: document.getElementById("adDesc").value.trim(),
+        status: "pending",
+        views: 0,
+        feeIRR,
+        createdAt: Date.now()
+      };
+
+      await createAdDocument(payload);
+      document.getElementById("postAdForm").reset();
+      populateFormCitiesSelect();
+      clearSelectedImage();
+      btn.disabled = false;
+      closeModal("postModal");
+      showToast("آگهی ثبت شد و در صف تایید مدیریت قرار گرفت");
+    };
+
+    window.createQuickTestAd = async function () {
+      const samples = [
+        {
+          title: "پژو ۲۰۷ پانوراما اتوماتیک سالم و کم‌کار",
+          categoryId: "vehicles",
+          categoryName: "خودرو و ماشین",
+          subcategory: "سواری و سدان",
+          province: "تهران",
+          city: "تهران",
+          neighborhood: "سعادت‌آباد",
+          condition: "در حد نو",
+          price: 8400000000,
+          phone: "09123456789",
+          description: "آگهی تستی خودرو در سامانه ویترین؛ بدون رنگ، سرویس‌ها به‌موقع انجام شده است."
+        },
+        {
+          title: "خدمات تخصصی لوله‌کشی، پکیج و رادیاتور",
+          categoryId: "services",
+          categoryName: "خدمات و کارهای فنی",
+          subcategory: "لوله‌کشی، تاسیسات، پکیج و کولر",
+          province: "البرز",
+          city: "کرج",
+          neighborhood: "گوهردشت",
+          condition: "خدماتی",
+          price: 0,
+          phone: "09351112233",
+          description: "آگهی تستی خدمات در سامانه ویترین؛ اعزام سریع تکنسین و ضمانت انجام کار."
+        }
+      ];
+      const pick = samples[state.ads.length % samples.length];
+      const currentYear = getCurrentCalendarYear();
+      const yearlyCount = state.ads.filter(
+        (a) => new Date(a.createdAt || Date.now()).getFullYear() === currentYear
+      ).length;
+      const feeIRR = calculateAnnualFeeForAdNumber(yearlyCount + 1, currentYear);
+
+      await createAdDocument({
+        ...pick,
+        image: "",
+        status: "pending",
+        views: 0,
+        feeIRR,
+        createdAt: Date.now()
+      });
+      showToast("آگهی تستی ایجاد شد؛ از بخش مدیریت تاییدش کنید");
+    };
+
+    /* Admin Panel & Pre-Approval Full Inspection */
+    window.openAdminModal = function () {
+      document.getElementById("adminLockBox").style.display = state.isAdminUnlocked ? "none" : "block";
+      document.getElementById("adminDashboardBox").style.display = state.isAdminUnlocked ? "block" : "none";
+      if (state.isAdminUnlocked) renderAdminAds();
+      openModal("adminModal");
+    };
+
+    window.unlockAdmin = function () {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val === ADMIN_PASSCODE) {
+        state.isAdminUnlocked = true;
+        document.getElementById("adminPassInput").value = "";
+        document.getElementById("adminLockBox").style.display = "none";
+        document.getElementById("adminDashboardBox").style.display = "block";
+        renderAdminAds();
+        showToast("وارد پنل مدیریت شدید");
+      } else {
+        showToast("رمز عبور اشتباه است");
+      }
+    };
+
+    window.lockAdmin = function () {
+      state.isAdminUnlocked = false;
+      document.getElementById("adminLockBox").style.display = "block";
+      document.getElementById("adminDashboardBox").style.display = "none";
+    };
+
+    window.setAdminFilter = function (filter) {
+      state.adminFilter = filter;
+      ["all", "pending", "approved", "rejected"].forEach((k) => {
+        const el = document.getElementById("adminTab" + k.charAt(0).toUpperCase() + k.slice(1));
+        if (el) el.classList.toggle("active", k === filter);
+      });
+      renderAdminAds();
+    };
+
+    window.renderAdminAds = function () {
+      const box = document.getElementById("adminAdsList");
+      let list = [...state.ads].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      if (state.adminFilter !== "all") {
+        list = list.filter((a) => (a.status || "pending") === state.adminFilter);
+      }
+
+      if (!list.length) {
+        box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.85rem;">آگهی در این وضعیت وجود ندارد.</div>`;
+        return;
+      }
+
+      box.innerHTML = list
+        .map((ad) => {
+          const st = ad.status || "pending";
+          const badgeClass =
+            st === "approved" ? "badge-approved" : st === "rejected" ? "badge-rejected" : "badge-pending";
+          const badgeLabel =
+            st === "approved" ? "تاییدشده" : st === "rejected" ? "ردشده" : "در انتظار تایید";
+
+          return `<div class="admin-ad-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>${escapeHtml(ad.title)}</strong>
+              <span class="badge-status ${badgeClass}">${badgeLabel}</span>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">
+              ${escapeHtml(ad.categoryName || "")} ${ad.subcategory ? "› " + escapeHtml(ad.subcategory) : ""} | ${escapeHtml(formatLocationLabel(ad))} | ${formatIRR(ad.price)} | بازدید: ${formatNumberFa(ad.views || 0)}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button class="btn-secondary" style="color:var(--accent-purple);" onclick="openInspectAdModal('${ad.id}')">🔍 بررسی کامل</button>
+              <button class="btn-secondary" style="color:var(--success);" onclick="adminActionStatus('${ad.id}','approved')">✓ تایید</button>
+              <button class="btn-secondary" style="color:var(--warning);" onclick="adminActionStatus('${ad.id}','rejected')">✕ رد</button>
+              <button class="btn-secondary" style="color:var(--danger);" onclick="adminActionDelete('${ad.id}')">🗑 حذف</button>
+            </div>
+          </div>`;
+        })
+        .join("");
+    };
+
+    window.openInspectAdModal = function (adId) {
+      const ad = state.ads.find((a) => a.id === adId);
+      if (!ad) return;
+
+      const imgSrc = ad.image || defaultThumbnailForCategory(ad.categoryId);
+      const hasCustomPhoto = Boolean(ad.image);
+
+      document.getElementById("inspectAdBody").innerHTML = `
+        <div style="margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:1rem;">${escapeHtml(ad.title)}</strong>
+          <span class="pill-tag">${hasCustomPhoto ? "دارای تصویر اختصاصی" : "بدون تصویر اختصاصی"}</span>
+        </div>
+
+        <img class="detail-hero-img" src="${imgSrc}" alt="${escapeHtml(ad.title)}" />
+
+        <div class="inspect-grid">
+          <div><strong>دسته و زیرمجموعه:</strong> ${escapeHtml(ad.categoryName || "-")} › ${escapeHtml(ad.subcategory || "-")}</div>
+          <div><strong>موقعیت مکانی:</strong> ${escapeHtml(formatLocationLabel(ad))}</div>
+          <div><strong>وضعیت کالا/خدمت:</strong> ${escapeHtml(ad.condition || "-")}</div>
+          <div><strong>قیمت:</strong> <span class="num">${formatIRR(ad.price)}</span></div>
+          <div><strong>شماره تماس:</strong> <span class="ltr-isolate">${escapeHtml(ad.phone || "ثبت نشده")}</span></div>
+          <div><strong>وضعیت فعلی:</strong> ${escapeHtml(ad.status || "pending")}</div>
+        </div>
+
+        <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px; margin-bottom:14px;">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">متن کامل توضیحات آگهی:</div>
+          <p style="white-space:pre-line; margin:0; font-size:0.88rem;">${escapeHtml(ad.description || "")}</p>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px;">
+          <button class="btn-secondary" style="color:var(--success);" onclick="inspectAndSetStatus('${ad.id}','approved')">✓ تایید و انتشار</button>
+          <button class="btn-secondary" style="color:var(--warning);" onclick="inspectAndSetStatus('${ad.id}','rejected')">✕ رد آگهی</button>
+          <button class="btn-secondary" style="color:var(--danger);" onclick="inspectAndDelete('${ad.id}')">🗑 حذف کامل</button>
+        </div>
+      `;
+
+      openModal("inspectAdModal");
+    };
+
+    window.inspectAndSetStatus = async function (id, status) {
+      await updateAdStatus(id, status);
+      closeModal("inspectAdModal");
+    };
+
+    window.inspectAndDelete = async function (id) {
+      await deleteAdById(id);
+      closeModal("inspectAdModal");
+    };
+
+    window.adminActionStatus = async function (id, status) {
+      await updateAdStatus(id, status);
+    };
+
+    window.adminActionDelete = async function (id) {
+      await deleteAdById(id);
+    };
+
+    /* View Settings & Theme */
+    function loadViewSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.VIEW_SETTINGS);
+        if (raw) {
+          state.viewSettings = { ...state.viewSettings, ...JSON.parse(raw) };
+        }
+      } catch {}
+      document.getElementById("toggleShowViews").checked = Boolean(state.viewSettings.showViews);
+      document.getElementById("toggleTrackViews").checked = Boolean(state.viewSettings.trackViews);
+      document.getElementById("settingsDefaultSort").value = state.viewSettings.defaultSort || "newest";
+      document.getElementById("sortSelect").value = state.viewSettings.defaultSort || "newest";
+    }
+
+    window.openViewSettingsModal = function () {
+      loadViewSettings();
+      openModal("viewSettingsModal");
+    };
+
+    window.updateViewSettings = function () {
+      state.viewSettings = {
+        showViews: document.getElementById("toggleShowViews").checked,
+        trackViews: document.getElementById("toggleTrackViews").checked,
+        defaultSort: document.getElementById("settingsDefaultSort").value
+      };
+      try {
+        localStorage.setItem(STORAGE_KEYS.VIEW_SETTINGS, JSON.stringify(state.viewSettings));
+      } catch {}
+      document.getElementById("sortSelect").value = state.viewSettings.defaultSort;
+      renderAds();
+    };
+
+    window.toggleTheme = function () {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, isDark ? "dark" : "light");
+      } catch {}
+    };
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+        if (saved === "dark") {
+          document.body.classList.add("dark");
+          document.getElementById("themeIcon").textContent = "☀️";
+        }
+      } catch {}
+    }
+
+    window.copyCardNumber = function () {
+      const cleanDigits = CARD_NUMBER.replace(/-/g, "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanDigits).then(() => {
+          showToast("شماره کارت ۶۲۱۹ کپی شد");
+        }).catch(() => {
+          showToast(`شماره کارت: ${CARD_NUMBER}`);
+        });
+      } else {
+        showToast(`شماره کارت: ${CARD_NUMBER}`);
+      }
+    };
+
+    window.scrollToAccountSection = function () {
+      document.getElementById("accountSection").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.openModal = function (id) {
+      document.getElementById(id).classList.add("open");
+    };
+
+    window.closeModal = function (id) {
+      document.getElementById(id).classList.remove("open");
+    };
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    searchInput.addEventListener("input", () => {
+      state.searchQuery = searchInput.value;
+      clearSearchBtn.style.display = state.searchQuery ? "grid" : "none";
+      renderAds();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      state.searchQuery = "";
+      clearSearchBtn.style.display = "none";
+      renderAds();
+    });
+
+    registerPwaAssets();
+    initTheme();
+    initLocationSelects();
+    loadViewSettings();
+    renderCategoryUI();
+    updateQuotaSummaryUI();
+    renderAds();
+    initFirebaseSync();
+  </script>
+</body>
+</html>
+```
